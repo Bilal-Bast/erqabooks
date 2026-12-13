@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ErqaBooks
 
-## Getting Started
+An online bookstore for Lebanon and Syria, in English and Arabic, with prices in USD.
 
-First, run the development server:
+- **Storefront** (`/en/...` and `/ar/...`): the language is detected from the browser and can be switched with the toggle in the header. Arabic is shown fully right-to-left.
+- **Features:** homepage hero slider, category tiles, book carousels, featured authors, shop with search and filters, book pages with reviews, author pages, wishlist, cart, guest or account checkout, coupons, delivery fees per city, and payment by cash on delivery or Whish Money / OMT transfer.
+- **Admin panel** (`/admin`): dashboard, orders, books (with cover upload), categories, authors, banners, coupons, delivery zones, review moderation, contact messages, and store settings (WhatsApp number, social links, transfer instructions).
+
+## Tech
+
+Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, PostgreSQL with Prisma 7, Docker.
+
+## Run locally
+
+Requirements: Node 20+, and Docker Desktop for the database.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env            # adjust if needed
+npm run db:up                   # start PostgreSQL on port 5433
+npx prisma migrate dev          # create tables
+npm run db:seed                 # sample books, zones, coupon WELCOME10, admin user
+npm run dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The admin panel is at http://localhost:3000/admin. Sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project map
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | What |
+| --- | --- |
+| `src/app/[lang]/` | Storefront pages (`lang` = `en` or `ar`) |
+| `src/app/admin/` | Admin panel |
+| `src/i18n/dictionaries/{en,ar}.json` | All interface text: edit these to change wording |
+| `src/lib/catalog.ts` | Cached catalog queries (refreshed automatically when admin edits data) |
+| `src/lib/orders/` | Order creation and the delivery-provider interface |
+| `src/lib/actions/` | Server Actions for the storefront and the admin panel |
+| `src/app/globals.css` | Brand colors and fonts (burgundy / gold / cream) |
+| `prisma/schema.prisma` | Database schema · `prisma/seed.ts` sample data |
 
-## Learn More
+## Connecting a delivery company later
 
-To learn more about Next.js, take a look at the following resources:
+Orders already go through `getDeliveryProvider()` in `src/lib/orders/delivery.ts`. To connect a courier:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Implement the `DeliveryProvider` interface (`createShipment`, `getStatus`, `cancel`) using the company's API.
+2. Return it from `getDeliveryProvider()`, for example when `DELIVERY_PROVIDER=acme`.
+3. If the company sends status updates, add `src/app/api/delivery/webhook/route.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Orders store `deliveryProvider`, `externalDeliveryId` and `deliveryStatus` for this.
 
-## Deploy on Vercel
+## Deploying
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [DEPLOY.md](DEPLOY.md) for setting up an Ubuntu VPS with Docker, Nginx and SSL.

@@ -1,0 +1,15 @@
+# Local development database only: docker compose -f docker-compose.dev.yml up -d
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: erqa
+      POSTGRES_PASSWORD: erqa_dev_password
+      POSTGRES_DB: erqabooks
+    ports:
+      - "5433:5432"
+    volumes:
+      - erqa_dev_db:/var/lib/postgresql/data
+volumes:
+  erqa_dev_db:

@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ErqaBooks design tokens — elegant & classic: burgundy, gold, cream */
+@theme {
+  --color-burgundy-50: #fbf3f4;
+  --color-burgundy-100: #f4e1e4;
+  --color-burgundy-200: #e6bfc6;
+  --color-burgundy-300: #d1909c;
+  --color-burgundy-400: #b25a6c;
+  --color-burgundy-500: #8f3348;
+  --color-burgundy-600: #7a2639;
+  --color-burgundy-700: #6b1e2e;
+  --color-burgundy-800: #4a1420;
+  --color-burgundy-900: #330d16;
+  --color-burgundy-950: #22080e;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-gold-50: #fbf7ec;
+  --color-gold-100: #f5ecd2;
+  --color-gold-200: #e8d3a0;
+  --color-gold-300: #ddbd74;
+  --color-gold-400: #d1ad5c;
+  --color-gold-500: #c9a24b;
+  --color-gold-600: #b08a36;
+  --color-gold-700: #8c6b2a;
+  --color-gold-800: #6b5122;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-cream: #faf6ee;
+  --color-parchment: #f3ecdf;
+  --color-ink: #2b1a1d;
+
+  --font-sans: var(--font-inter), var(--font-tajawal), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), var(--font-amiri), ui-serif, Georgia, serif;
+
+  --animate-fade-in: fade-in 0.6s ease-out both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Arabic typography */
+html[lang="ar"] {
+  --font-sans: var(--font-tajawal), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-amiri), var(--font-playfair), ui-serif, serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+  ::selection {
+    @apply bg-gold-200 text-burgundy-900;
+  }
+  input,
+  select,
+  textarea {
+    @apply text-ink;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply btn bg-burgundy-700 text-cream hover:bg-burgundy-800;
+}
+
+@utility btn-gold {
+  @apply btn bg-gold-500 text-burgundy-900 hover:bg-gold-400;
+}
+
+@utility btn-outline {
+  @apply btn border border-burgundy-700 text-burgundy-700 hover:bg-burgundy-700 hover:text-cream;
+}
+
+@utility input {
+  @apply w-full rounded-md border border-gold-200 bg-white px-3 py-2.5 text-sm shadow-sm outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-200;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-burgundy-900;
+}
+
+@utility card {
+  @apply rounded-lg border border-gold-100 bg-white shadow-sm;
+}
+
+@utility ornament {
+  @apply flex items-center gap-3 text-gold-500 before:h-px before:flex-1 before:bg-gradient-to-r before:from-transparent before:to-gold-300 after:h-px after:flex-1 after:bg-gradient-to-l after:from-transparent after:to-gold-300;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.prose-erqa p {
+    @apply mb-4 leading-relaxed text-ink/85;
 }

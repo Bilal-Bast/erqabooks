@@ -1,0 +1,279 @@
+// ErqaBooks database schema
+// Prices are stored as integer cents (USD) to avoid floating point issues.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum BookLanguage {
+  EN
+  AR
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  COD
+  WHISH
+  OMT
+}
+
+enum PaymentStatus {
+  UNPAID
+  AWAITING_TRANSFER
+  PAID
+}
+
+enum CouponType {
+  PERCENT
+  FIXED
+}
+
+enum Country {
+  LB
+  SY
+}
+
+model User {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  phone        String?
+  passwordHash String
+  role         Role           @default(CUSTOMER)
+  createdAt    DateTime       @default(now())
+  sessions     Session[]
+  addresses    Address[]
+  orders       Order[]
+  reviews      Review[]
+  wishlist     WishlistItem[]
+}
+
+model Session {
+  id        String   @id // sha256 of the cookie token
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Address {
+  id        String       @id @default(cuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName  String
+  phone     String
+  zoneId    String
+  zone      DeliveryZone @relation(fields: [zoneId], references: [id])
+  street    String
+  notes     String?
+  createdAt DateTime     @default(now())
+}
+
+model Author {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  nameEn    String
+  nameAr    String
+  bioEn     String?
+  bioAr     String?
+  photoUrl  String?
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  books     Book[]
+}
+
+model Category {
+  id        String         @id @default(cuid())
+  slug      String         @unique
+  nameEn    String
+  nameAr    String
+  imageUrl  String?
+  sortOrder Int            @default(0)
+  books     BookCategory[]
+}
+
+model Book {
+  id             String         @id @default(cuid())
+  slug           String         @unique
+  title          String
+  description    String         @default("")
+  language       BookLanguage
+  priceCents     Int
+  salePriceCents Int?
+  stock          Int            @default(0)
+  coverUrl       String?
+  isbn           String?
+  pages          Int?
+  publisher      String?
+  publishedYear  Int?
+  authorId       String
+  author         Author         @relation(fields: [authorId], references: [id])
+  categories     BookCategory[]
+  isFeatured     Boolean        @default(false)
+  isBestSeller   Boolean        @default(false)
+  isActive       Boolean        @default(true)
+  soldCount      Int            @default(0)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  reviews        Review[]
+  wishlistItems  WishlistItem[]
+  orderItems     OrderItem[]
+
+  @@index([authorId])
+  @@index([createdAt])
+}
+
+model BookCategory {
+  bookId     String
+  categoryId String
+  book       Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([bookId, categoryId])
+}
+
+model Banner {
+  id          String  @id @default(cuid())
+  titleEn     String
+  titleAr     String
+  subtitleEn  String?
+  subtitleAr  String?
+  ctaEn       String?
+  ctaAr       String?
+  link        String?
+  imageUrl    String?
+  sortOrder   Int     @default(0)
+  isActive    Boolean @default(true)
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  bookId    String
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating    Int
+  text      String
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([bookId, userId])
+}
+
+model WishlistItem {
+  userId    String
+  bookId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, bookId])
+}
+
+model Coupon {
+  id             String     @id @default(cuid())
+  code           String     @unique
+  type           CouponType
+  value          Int // percent (1-100) or cents
+  minOrderCents  Int        @default(0)
+  expiresAt      DateTime?
+  usageLimit     Int?
+  usedCount      Int        @default(0)
+  isActive       Boolean    @default(true)
+  createdAt      DateTime   @default(now())
+  orders         Order[]
+}
+
+model DeliveryZone {
+  id        String    @id @default(cuid())
+  country   Country
+  nameEn    String
+  nameAr    String
+  feeCents  Int
+  isActive  Boolean   @default(true)
+  sortOrder Int       @default(0)
+  orders    Order[]
+  addresses Address[]
+}
+
+model Order {
+  id                 String        @id @default(cuid())
+  number             Int           @unique @default(autoincrement())
+  publicToken        String        @unique
+  userId             String?
+  user               User?         @relation(fields: [userId], references: [id])
+  customerName       String
+  customerPhone      String
+  customerEmail      String?
+  zoneId             String
+  zone               DeliveryZone  @relation(fields: [zoneId], references: [id])
+  street             String
+  notes              String?
+  locale             String        @default("en")
+  subtotalCents      Int
+  deliveryFeeCents   Int
+  discountCents      Int           @default(0)
+  totalCents         Int
+  couponId           String?
+  coupon             Coupon?       @relation(fields: [couponId], references: [id])
+  paymentMethod      PaymentMethod
+  paymentStatus      PaymentStatus @default(UNPAID)
+  status             OrderStatus   @default(PENDING)
+  // Reserved for a future delivery-company integration
+  deliveryProvider   String?
+  externalDeliveryId String?
+  deliveryStatus     String?
+  adminNotes         String?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  items              OrderItem[]
+
+  @@index([createdAt])
+  @@index([userId])
+}
+
+model OrderItem {
+  id             String @id @default(cuid())
+  orderId        String
+  order          Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  bookId         String
+  book           Book   @relation(fields: [bookId], references: [id])
+  title          String
+  unitPriceCents Int
+  quantity       Int
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// Single-row key/value settings editable from admin
+model Setting {
+  key   String @id
+  value String
+}

@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "title": "ErqaBooks — Online Bookstore",
+    "description": "Arabic and English books delivered across Lebanon and Syria."
+  },
+  "topbar": {
+    "delivery": "Delivery across Lebanon & Syria",
+    "cod": "Cash on delivery available",
+    "help": "Need help?"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "categories": "Categories",
+    "allCategories": "All categories",
+    "authors": "Authors",
+    "newArrivals": "New Arrivals",
+    "bestSellers": "Best Sellers",
+    "onSale": "On Sale",
+    "about": "About",
+    "contact": "Contact",
+    "account": "Account",
+    "login": "Sign in",
+    "wishlist": "Wishlist",
+    "cart": "Cart",
+    "menu": "Menu",
+    "close": "Close",
+    "searchPlaceholder": "Search by title, author or ISBN…",
+    "search": "Search",
+    "language": "عربي"
+  },
+  "home": {
+    "shopNow": "Shop now",
+    "categoriesTitle": "Browse by category",
+    "newArrivals": "New Arrivals",
+    "bestSellers": "Best Sellers",
+    "onSale": "On Sale",
+    "featured": "Editor's Picks",
+    "authorsTitle": "Featured Authors",
+    "viewAll": "View all",
+    "perks": {
+      "deliveryTitle": "Fast delivery",
+      "deliveryText": "To every city in Lebanon & Syria",
+      "codTitle": "Cash on delivery",
+      "codText": "Or pay with Whish Money / OMT",
+      "curatedTitle": "Curated selection",
+      "curatedText": "Arabic & English titles we love",
+      "supportTitle": "Friendly support",
+      "supportText": "Message us on WhatsApp anytime"
+    }
+  },
+  "book": {
+    "by": "by",
+    "addToCart": "Add to cart",
+    "added": "Added ✓",
+    "outOfStock": "Out of stock",
+    "inStock": "In stock",
+    "lowStock": "Only {count} left",
+    "sale": "Sale",
+    "description": "Description",
+    "details": "Details",
+    "language": "Language",
+    "pages": "Pages",
+    "publisher": "Publisher",
+    "year": "Year",
+    "isbn": "ISBN",
+    "categories": "Categories",
+    "related": "You may also like",
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet. Be the first to review this book.",
+    "writeReview": "Write a review",
+    "yourRating": "Your rating",
+    "yourReview": "Your review",
+    "submitReview": "Submit review",
+    "reviewPending": "Thank you! Your review will appear after approval.",
+    "loginToReview": "Sign in to write a review",
+    "addToWishlist": "Add to wishlist",
+    "removeFromWishlist": "Remove from wishlist",
+    "quantity": "Quantity",
+    "langEN": "English",
+    "langAR": "Arabic",
+    "aboutAuthor": "About the author"
+  },
+  "shop": {
+    "title": "Shop",
+    "results": "{count} books",
+    "filters": "Filters",
+    "category": "Category",
+    "author": "Author",
+    "language": "Language",
+    "any": "Any",
+    "price": "Price (USD)",
+    "min": "Min",
+    "max": "Max",
+    "onSaleOnly": "On sale only",
+    "inStockOnly": "In stock only",
+    "apply": "Apply",
+    "clear": "Clear",
+    "sort": "Sort by",
+    "sortNewest": "Newest",
+    "sortPriceAsc": "Price: low to high",
+    "sortPriceDesc": "Price: high to low",
+    "sortPopular": "Best selling",
+    "sortTitle": "Title A–Z",
+    "noResults": "No books match your search.",
+    "searchFor": "Results for “{q}”",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {total}"
+  },
+  "authors": {
+    "title": "Authors",
+    "books": "{count} books",
+    "booksBy": "Books by {name}"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "subtotal": "Subtotal",
+    "remove": "Remove",
+    "checkout": "Proceed to checkout",
+    "deliveryNote": "Delivery fee is calculated at checkout based on your city.",
+    "item": "Item",
+    "price": "Price",
+    "total": "Total"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "contact": "Contact details",
+    "fullName": "Full name",
+    "phone": "Phone number",
+    "email": "Email (optional)",
+    "delivery": "Delivery address",
+    "country": "Country",
+    "lebanon": "Lebanon",
+    "syria": "Syria",
+    "city": "City / region",
+    "chooseCity": "Choose your city",
+    "street": "Street, building, floor",
+    "notes": "Order notes (optional)",
+    "payment": "Payment method",
+    "cod": "Cash on delivery",
+    "codHint": "Pay the courier in cash when your books arrive.",
+    "whish": "Whish Money transfer",
+    "omt": "OMT transfer",
+    "transferHint": "We'll confirm your order once the transfer is received.",
+    "coupon": "Coupon code",
+    "applyCoupon": "Apply",
+    "couponApplied": "Coupon applied",
+    "couponErrors": {
+      "invalid": "This coupon code is not valid.",
+      "expired": "This coupon has expired.",
+      "minOrder": "Your order doesn't meet the minimum for this coupon.",
+      "limit": "This coupon has reached its usage limit."
+    },
+    "summary": "Order summary",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Delivery",
+    "discount": "Discount",
+    "total": "Total",
+    "placeOrder": "Place order",
+    "placing": "Placing order…",
+    "guestNote": "You can check out as a guest, or sign in to track your orders.",
+    "errors": {
+      "required": "Please fill in all required fields.",
+      "empty": "Your cart is empty.",
+      "stock": "Some items are no longer available in the requested quantity: {items}",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "order": {
+    "thanks": "Thank you for your order!",
+    "number": "Order #{number}",
+    "received": "We've received your order and will contact you shortly to confirm delivery.",
+    "transferTitle": "How to pay",
+    "status": "Status",
+    "payment": "Payment",
+    "items": "Items",
+    "deliverTo": "Deliver to",
+    "statuses": {
+      "PENDING": "Pending",
+      "CONFIRMED": "Confirmed",
+      "SHIPPED": "Shipped",
+      "DELIVERED": "Delivered",
+      "CANCELLED": "Cancelled"
+    },
+    "paymentStatuses": {
+      "UNPAID": "Pay on delivery",
+      "AWAITING_TRANSFER": "Awaiting transfer",
+      "PAID": "Paid"
+    },
+    "methods": {
+      "COD": "Cash on delivery",
+      "WHISH": "Whish Money",
+      "OMT": "OMT"
+    }
+  },
+  "account": {
+    "title": "My account",
+    "login": "Sign in",
+    "register": "Create account",
+    "logout": "Sign out",
+    "email": "Email",
+    "password": "Password",
+    "name": "Full name",
+    "phone": "Phone",
+    "noAccount": "New to ErqaBooks?",
+    "haveAccount": "Already have an account?",
+    "invalid": "Incorrect email or password.",
+    "exists": "An account with this email already exists.",
+    "passwordShort": "Password must be at least 8 characters.",
+    "orders": "My orders",
+    "noOrders": "You haven't placed any orders yet.",
+    "wishlist": "My wishlist",
+    "emptyWishlist": "Your wishlist is empty.",
+    "hello": "Hello, {name}",
+    "view": "View",
+    "date": "Date"
+  },
+  "pages": {
+    "about": {
+      "title": "About ErqaBooks",
+      "lead": "A home for readers in Lebanon and Syria.",
+      "body": [
+        "ErqaBooks was born from a simple belief: good books should be easy to find and easy to receive, wherever you live.",
+        "We carefully select Arabic and English titles, from timeless literature and poetry to self-development, history, children's books and more, and deliver them to your door across Lebanon and Syria.",
+        "Whether you're discovering a new author or completing your collection, we're here to help you find your next great read."
+      ]
+    },
+    "contact": {
+      "title": "Contact us",
+      "lead": "Questions about an order or looking for a specific book? We'd love to hear from you.",
+      "name": "Your name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "message": "Message",
+      "send": "Send message",
+      "sent": "Thank you! We'll get back to you soon.",
+      "whatsapp": "Chat on WhatsApp",
+      "or": "Or reach us directly"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        { "q": "Which countries do you deliver to?", "a": "We currently deliver to all cities in Lebanon and Syria." },
+        { "q": "How can I pay?", "a": "You can pay cash on delivery, or by Whish Money or OMT transfer. Transfer details are shown after you place your order." },
+        { "q": "How long does delivery take?", "a": "Most orders in Lebanon arrive within 2–4 business days. Orders to Syria usually take 4–7 business days." },
+        { "q": "Do I need an account to order?", "a": "No. You can check out as a guest. Creating an account lets you track orders and save a wishlist." },
+        { "q": "Can I request a book that isn't listed?", "a": "Yes! Contact us on WhatsApp or through the contact form and we'll do our best to find it for you." }
+      ]
+    },
+    "shipping": {
+      "title": "Shipping policy",
+      "body": [
+        "We deliver to all cities and regions in Lebanon and Syria. The delivery fee depends on your city and is shown at checkout before you place your order.",
+        "Orders are usually processed within 1 business day. Delivery in Lebanon takes 2–4 business days and in Syria 4–7 business days.",
+        "Our team will call you to confirm your order before shipping. Please make sure your phone number is correct."
+      ]
+    },
+    "returns": {
+      "title": "Returns & exchanges",
+      "body": [
+        "If a book arrives damaged or you received the wrong title, contact us within 7 days of delivery and we'll replace it at no extra cost.",
+        "Books must be returned in their original condition. Delivery fees for returns due to a change of mind are paid by the customer.",
+        "Refunds for transfer payments are sent via the same method you used to pay."
+      ]
+    }
+  },
+  "footer": {
+    "about": "Arabic and English books, carefully selected and delivered across Lebanon and Syria.",
+    "shop": "Shop",
+    "help": "Help",
+    "follow": "Follow us",
+    "faq": "FAQ",
+    "shipping": "Shipping",
+    "returns": "Returns",
+    "rights": "All rights reserved."
+  },
+  "common": {
+    "loading": "Loading…",
+    "notFound": "Page not found",
+    "notFoundText": "The page you're looking for doesn't exist.",
+    "backHome": "Back to home",
+    "required": "Required",
+    "save": "Save"
+  }
+}
